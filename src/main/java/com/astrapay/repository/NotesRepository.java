@@ -6,32 +6,39 @@ import java.util.Optional;
 
 import javax.annotation.PostConstruct;
 
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Repository;
 
 import com.astrapay.entity.Notes;
 
-@Service
-public class NotesRepository {
+@Repository
+public class NotesRepository implements INotesRepository {
     private List<Notes> notes = new ArrayList<>();
 
+    @Override
     public List<Notes> findAll() {
         return this.notes;
     }
 
+    @Override
     public Optional<Notes> findById(Integer id) {
         return this.notes.stream().filter(note -> note.getId().equals(id)).findFirst();
     }
 
-    public void create(Notes data) {
+    @Override
+    public Notes create(Notes data) {
         notes.add(data);
+        return data;
     }
 
-    public void update(Notes updatedData) {
+    @Override
+    public Notes update(Notes updatedData) {
         Notes note = notes.stream().filter(x -> x.getId() == (updatedData.getId())).findFirst().get();
         note.setTitle(updatedData.getTitle());
         note.setContent(updatedData.getContent());
+        return updatedData;
     }
 
+    @Override
     public void delete(Integer id) {
         notes.removeIf(x -> x.getId().equals(id));
     }

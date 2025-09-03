@@ -33,12 +33,12 @@ public class NotesService {
         return notesDto;
     }
 
-    public void create(CreateNotesDtoRequest newData) {
-        noteRepository.create(new Notes(counter++, newData.getTitle(), newData.getContent()));
+    public Notes create(CreateNotesDtoRequest newData) {
+        return noteRepository.create(new Notes(counter++, newData.getTitle(), newData.getContent()));
     }
 
-    public void update(NotesDto updatedData) {
-        noteRepository.update(new Notes(updatedData.getId(), updatedData.getTitle(), updatedData.getContent()));
+    public Notes update(NotesDto updatedData) {
+        return noteRepository.update(new Notes(updatedData.getId(), updatedData.getTitle(), updatedData.getContent()));
     }
 
     public void delete(Integer id) {

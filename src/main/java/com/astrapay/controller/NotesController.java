@@ -1,5 +1,7 @@
 package com.astrapay.controller;
 
+import javax.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -62,11 +64,10 @@ public class NotesController {
     }
 
     @PostMapping()
-    public ResponseEntity<BaseResponse<Object>> post(@RequestBody CreateNotesDtoRequest request) {
+    public ResponseEntity<BaseResponse<Object>> post(@RequestBody @Valid CreateNotesDtoRequest request) {
         try {
-            notesService.create(request);
             return new ResponseEntity<BaseResponse<Object>>(
-                    new BaseResponse<Object>(HttpStatus.CREATED, "Sucess", null),
+                    new BaseResponse<Object>(HttpStatus.CREATED, "Sucess", notesService.create(request)),
                     HttpStatus.CREATED);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
@@ -76,12 +77,11 @@ public class NotesController {
 
     @PutMapping("/{noteId}")
     public ResponseEntity<BaseResponse<Object>> put(@PathVariable Integer noteId,
-            @RequestBody CreateNotesDtoRequest request) {
+            @RequestBody @Valid CreateNotesDtoRequest request) {
         try {
-            notesService.update(new NotesDto(noteId, request.getTitle(), request.getContent()));
             return new ResponseEntity<BaseResponse<Object>>(
                     new BaseResponse<Object>(HttpStatus.OK, "Sucess",
-                            null),
+                            notesService.update(new NotesDto(noteId, request.getTitle(), request.getContent()))),
                     HttpStatus.CREATED);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
